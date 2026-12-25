@@ -4,6 +4,7 @@
   "description": "Cora, Cwork's voice assistant for meetings",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@11.23.0",
   "engines": {
     "node": ">=22"
   },

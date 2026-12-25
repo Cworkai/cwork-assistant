@@ -12,12 +12,12 @@ No audio leaves the machine until she's called.
 
 ## Setup
 
-You need Node.js 22 or newer.
+You need Node.js 22 or newer and [pnpm](https://pnpm.io/installation).
 
 ```sh
-npm install
+pnpm install
 cp .env.example .env   # then add your Soniox, Claude and Linear keys
-npm start
+pnpm start
 ```
 
 Press Enter, wait for the chime, and talk: *"Giriş sayfasındaki hata için bir task aç."* Press Enter again to interrupt her. Use headphones, or she may hear herself.
@@ -28,7 +28,7 @@ The terminal shows what she understood and how long each step took.
 
 ```sh
 afconvert -f WAVE -d LEI16@16000 -c 1 meeting.m4a meeting.wav
-npm start -- --wav meeting.wav
+pnpm start --wav meeting.wav
 ```
 
 The recording plays at normal speed, as if it were live. Issues are really created in Linear. Without a wake word model, the whole recording is treated as one request.
@@ -38,8 +38,8 @@ The recording plays at normal speed, as if it were live. Issues are really creat
 Until her model is trained, Enter stands in for the wake word. Training needs recordings of the people who'll use her:
 
 ```sh
-npm run record -- "Ayşe"                      # guides them through 30 phrases, about 3 minutes
-npm run record -- "Ayşe" --file memo.m4a      # or use a voice memo they sent
+pnpm record "Ayşe"                      # guides them through 30 phrases, about 3 minutes
+pnpm record "Ayşe" --file memo.m4a      # or use a voice memo they sent
 ```
 
 For a memo, they say "Hey Cora" about 20 times with a pause of a second or two after each: some fast, some quiet, some from further away. It should contain nothing else. Voice Memos on an iPhone works well.
@@ -66,7 +66,7 @@ She remembers the conversation until you quit, so "now assign it to Yağız" wor
 | `src/audio/` | Microphone, speaker and recordings. Attendee will replace the first two |
 | `training/` | Recording people for the "Hey Cora" model |
 
-`npm test` runs the tests, and `npm run typecheck` checks the types. Neither needs keys.
+`pnpm test` runs the tests, and `pnpm typecheck` checks the types. Neither needs keys.
 
 ## Next
 

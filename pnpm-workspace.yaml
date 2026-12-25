@@ -1,0 +1,6 @@
+packages:
+  - '.'
+allowBuilds:
+  esbuild: true
+  # Its install script only fetches the optional GPU libraries; the CPU runtime is in the package.
+  onnxruntime-node: false

@@ -12,11 +12,12 @@ import { folderName, importRecording, RecordingSession } from './session.js';
 
 const RECORDINGS = path.resolve('recordings');
 
-const USAGE = `Record someone saying "Hey Cora":     npm run record -- "Ayşe"
-Use a voice memo they sent instead:   npm run record -- "Ayşe" --file memo.m4a`;
+const USAGE = `Record someone saying "Hey Cora":     pnpm record "Ayşe"
+Use a voice memo they sent instead:   pnpm record "Ayşe" --file memo.m4a`;
 
 /** Reads any audio file macOS understands (m4a, mp3, wav, caf) in the format Cora hears. */
 function readAudio(file: string): Int16Array {
+  if (process.platform !== 'darwin') throw new Error('--file only works on a Mac. Send the memo to someone who has one.');
   const temporary = mkdtempSync(path.join(tmpdir(), 'cora-'));
   try {
     const wav = path.join(temporary, 'audio.wav');
