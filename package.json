@@ -1,0 +1,33 @@
+{
+  "name": "cwork-assistant",
+  "version": "0.1.0",
+  "description": "Cora, Cwork's voice assistant for meetings",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "record": "tsx training/record.ts",
+    "devices": "tsx src/index.ts --list-devices",
+    "download-models": "tsx scripts/download-models.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@picovoice/pvrecorder-node": "^1.2.9",
+    "@picovoice/pvspeaker-node": "^1.0.3",
+    "dotenv": "^18.0.10",
+    "onnxruntime-node": "^1.31.1",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
